@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   CheckCircle2,
   ChevronDown,
@@ -6,17 +6,17 @@ import {
   Mail,
   MessageCircleHeart,
   Send,
-} from 'lucide-react';
-import { FAQS } from '../data/voicehugData';
+} from "lucide-react";
+import { FAQS } from "../data/voicehugData";
 
 export default function ContactPage() {
   const [openFaq, setOpenFaq] = useState(0);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({
-    name: '',
-    email: '',
-    topic: 'Custom Group Celebration',
-    message: '',
+    name: "",
+    email: "",
+    topic: "Custom Group Celebration",
+    message: "",
   });
 
   const handleSubmit = (e) => {
@@ -24,10 +24,10 @@ export default function ContactPage() {
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
     setSent(true);
     setForm({
-      name: '',
-      email: '',
-      topic: 'Custom Group Celebration',
-      message: '',
+      name: "",
+      email: "",
+      topic: "Custom Group Celebration",
+      message: "",
     });
   };
 
@@ -40,20 +40,23 @@ export default function ContactPage() {
           </span>
           <h1>Contact VoiceHug Care</h1>
           <p>
-            Planning a corporate appreciation wave, multilingual tribute, or need
-            help with an urgent surprise? Reach out anytime.
+            Planning a corporate appreciation wave, multilingual tribute, or
+            need help with an urgent surprise? Reach out anytime.
           </p>
         </div>
       </section>
 
       <section className="section">
-        <div className="container grid-2" style={{ alignItems: 'start', gap: 36 }}>
+        <div
+          className="container grid-2"
+          style={{ alignItems: "start", gap: 36 }}
+        >
           {/* Contact Form */}
           <div className="card">
-            <h2 style={{ fontSize: '1.7rem', marginBottom: 8 }}>
+            <h2 style={{ fontSize: "1.7rem", marginBottom: 8 }}>
               Send Us a Message
             </h2>
-            <p style={{ color: 'var(--vh-text-muted)', marginBottom: 22 }}>
+            <p style={{ color: "var(--vh-text-muted)", marginBottom: 22 }}>
               Our concierge team responds within 2 hours during calling hours.
             </p>
 
@@ -62,22 +65,22 @@ export default function ContactPage() {
                 style={{
                   padding: 28,
                   borderRadius: 18,
-                  background: 'var(--vh-cream)',
-                  border: '1px solid var(--vh-coral)',
-                  textAlign: 'center',
+                  background: "var(--vh-cream)",
+                  border: "1px solid var(--vh-coral)",
+                  textAlign: "center",
                 }}
               >
                 <CheckCircle2
                   size={40}
                   color="#FF6B81"
-                  style={{ margin: '0 auto 12px' }}
+                  style={{ margin: "0 auto 12px" }}
                 />
-                <h3 style={{ fontSize: '1.35rem', marginBottom: 8 }}>
+                <h3 style={{ fontSize: "1.35rem", marginBottom: 8 }}>
                   Message Received!
                 </h3>
-                <p style={{ color: 'var(--vh-text-muted)', marginBottom: 18 }}>
-                  Thank you for reaching out to VoiceHug. We’ll reply to your inbox
-                  shortly.
+                <p style={{ color: "var(--vh-text-muted)", marginBottom: 18 }}>
+                  Thank you for reaching out to VoiceHug. We’ll reply to your
+                  inbox shortly.
                 </p>
                 <button
                   type="button"
@@ -113,7 +116,9 @@ export default function ContactPage() {
                     required
                     className="input"
                     value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    onChange={(e) =>
+                      setForm({ ...form, email: e.target.value })
+                    }
                     placeholder="alex@example.com"
                   />
                 </div>
@@ -126,7 +131,9 @@ export default function ContactPage() {
                     id="vh-contact-topic"
                     className="select"
                     value={form.topic}
-                    onChange={(e) => setForm({ ...form, topic: e.target.value })}
+                    onChange={(e) =>
+                      setForm({ ...form, topic: e.target.value })
+                    }
                   >
                     <option>Custom Group Celebration</option>
                     <option>Existing Booking Support</option>
@@ -145,12 +152,18 @@ export default function ContactPage() {
                     rows={4}
                     className="textarea"
                     value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    onChange={(e) =>
+                      setForm({ ...form, message: e.target.value })
+                    }
                     placeholder="Tell us about your surprise idea or question..."
                   />
                 </div>
 
-                <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  style={{ width: "100%" }}
+                >
                   <Send size={16} />
                   Send Message
                 </button>
@@ -159,43 +172,62 @@ export default function ContactPage() {
           </div>
 
           {/* Support Info + FAQ */}
-          <div style={{ display: 'grid', gap: 22 }}>
+          <div style={{ display: "grid", gap: 22 }}>
             <div className="card">
-              <h3 style={{ fontSize: '1.35rem', marginBottom: 14 }}>
+              <h3 style={{ fontSize: "1.35rem", marginBottom: 14 }}>
                 Care Desk Details
               </h3>
-              <div style={{ display: 'grid', gap: 14 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ display: "grid", gap: 14 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <span className="step-badge" style={{ marginBottom: 0 }}>
                     <Mail size={19} />
                   </span>
                   <div>
-                    <div style={{ fontWeight: 700 }}>hello@voicehug.com</div>
-                    <div style={{ fontSize: '0.84rem', color: 'var(--vh-text-muted)' }}>
+                    <div style={{ fontWeight: 700 }}>voicehug975@gmail.com</div>
+                    <div
+                      style={{
+                        fontSize: "0.84rem",
+                        color: "var(--vh-text-muted)",
+                      }}
+                    >
                       Concierge &amp; custom script help
                     </div>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <span className="step-badge" style={{ marginBottom: 0 }}>
                     <Clock size={19} />
                   </span>
                   <div>
-                    <div style={{ fontWeight: 700 }}>Daily 8:00 AM – 10:00 PM</div>
-                    <div style={{ fontSize: '0.84rem', color: 'var(--vh-text-muted)' }}>
+                    <div style={{ fontWeight: 700 }}>
+                      Daily 8:00 AM – 10:00 PM
+                    </div>
+                    <div
+                      style={{
+                        fontSize: "0.84rem",
+                        color: "var(--vh-text-muted)",
+                      }}
+                    >
                       Global time-zone call scheduling
                     </div>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <span className="step-badge" style={{ marginBottom: 0 }}>
                     <MessageCircleHeart size={19} />
                   </span>
                   <div>
-                    <div style={{ fontWeight: 700 }}>Team &amp; Event Bundles</div>
-                    <div style={{ fontSize: '0.84rem', color: 'var(--vh-text-muted)' }}>
+                    <div style={{ fontWeight: 700 }}>
+                      Team &amp; Event Bundles
+                    </div>
+                    <div
+                      style={{
+                        fontSize: "0.84rem",
+                        color: "var(--vh-text-muted)",
+                      }}
+                    >
                       Send 10+ appreciation hugs at once
                     </div>
                   </div>
@@ -204,10 +236,10 @@ export default function ContactPage() {
             </div>
 
             <div className="card">
-              <h3 style={{ fontSize: '1.35rem', marginBottom: 14 }}>
+              <h3 style={{ fontSize: "1.35rem", marginBottom: 14 }}>
                 Frequently Asked Questions
               </h3>
-              <div style={{ display: 'grid', gap: 10 }}>
+              <div style={{ display: "grid", gap: 10 }}>
                 {FAQS.map((item, idx) => {
                   const isOpen = openFaq === idx;
                   return (
@@ -215,27 +247,27 @@ export default function ContactPage() {
                       key={item.q}
                       style={{
                         borderRadius: 14,
-                        border: '1px solid var(--vh-border)',
-                        background: isOpen ? 'var(--vh-cream)' : '#fff',
-                        overflow: 'hidden',
+                        border: "1px solid var(--vh-border)",
+                        background: isOpen ? "var(--vh-cream)" : "#fff",
+                        overflow: "hidden",
                       }}
                     >
                       <button
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                         style={{
-                          width: '100%',
-                          background: 'none',
-                          border: 'none',
-                          padding: '13px 15px',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
+                          width: "100%",
+                          background: "none",
+                          border: "none",
+                          padding: "13px 15px",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
                           gap: 10,
-                          textAlign: 'left',
+                          textAlign: "left",
                           fontWeight: 700,
-                          color: 'var(--vh-purple)',
-                          cursor: 'pointer',
+                          color: "var(--vh-purple)",
+                          cursor: "pointer",
                         }}
                       >
                         <span>{item.q}</span>
@@ -243,17 +275,19 @@ export default function ContactPage() {
                           size={17}
                           style={{
                             flexShrink: 0,
-                            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                            transition: 'transform 0.2s ease',
+                            transform: isOpen
+                              ? "rotate(180deg)"
+                              : "rotate(0deg)",
+                            transition: "transform 0.2s ease",
                           }}
                         />
                       </button>
                       {isOpen && (
                         <div
                           style={{
-                            padding: '0 15px 14px',
-                            fontSize: '0.9rem',
-                            color: 'var(--vh-text-muted)',
+                            padding: "0 15px 14px",
+                            fontSize: "0.9rem",
+                            color: "var(--vh-text-muted)",
                           }}
                         >
                           {item.a}

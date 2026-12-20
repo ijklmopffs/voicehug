@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Calendar,
   CheckCircle2,
@@ -6,35 +6,38 @@ import {
   PhoneCall,
   Search,
   XCircle,
-} from 'lucide-react';
-import { TIME_SLOTS, formatNaira } from '../data/voicehugData';
+} from "lucide-react";
+import { TIME_SLOTS, formatNaira } from "../data/voicehugData";
 import {
   findBookings,
   getBookings,
   updateBooking,
-} from '../utils/bookingStore';
+} from "../utils/bookingStore";
 
 const STATUS_LABELS = {
-  scheduled: { text: 'Scheduled', cls: 'status-scheduled' },
-  crafting: { text: 'Script Crafting', cls: 'status-crafting' },
-  completed: { text: 'Call Delivered', cls: 'status-completed' },
-  cancelled: { text: 'Cancelled', cls: 'status-cancelled' },
+  scheduled: { text: "Scheduled", cls: "status-scheduled" },
+  crafting: { text: "Script Crafting", cls: "status-crafting" },
+  completed: { text: "Call Delivered", cls: "status-completed" },
+  cancelled: { text: "Cancelled", cls: "status-cancelled" },
 };
 
-export default function ManageBookingPage({ initialRefCode = '', onStartBooking }) {
-  const [query, setQuery] = useState(initialRefCode || 'VH-202601');
+export default function ManageBookingPage({
+  initialRefCode = "",
+  onStartBooking,
+}) {
+  const [query, setQuery] = useState(initialRefCode || "VH-202601");
   const [allBookings, setAllBookings] = useState(() => getBookings());
   const [results, setResults] = useState(() =>
-    findBookings(initialRefCode || 'VH-202601')
+    findBookings(initialRefCode || "VH-202601"),
   );
   const [editingCode, setEditingCode] = useState(null);
-  const [editDate, setEditDate] = useState('');
-  const [editSlot, setEditSlot] = useState('');
-  const [editMessage, setEditMessage] = useState('');
-  const [feedback, setFeedback] = useState('');
+  const [editDate, setEditDate] = useState("");
+  const [editSlot, setEditSlot] = useState("");
+  const [editMessage, setEditMessage] = useState("");
+  const [feedback, setFeedback] = useState("");
 
   const runSearch = (q) => {
-    setFeedback('');
+    setFeedback("");
     setEditingCode(null);
     setResults(findBookings(q));
   };
@@ -49,7 +52,7 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
     setEditDate(booking.date);
     setEditSlot(booking.timeSlot);
     setEditMessage(booking.message);
-    setFeedback('');
+    setFeedback("");
   };
 
   const handleSaveEdit = (refCode) => {
@@ -65,7 +68,7 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
   };
 
   const handleCancelBooking = (refCode) => {
-    updateBooking(refCode, { status: 'cancelled' });
+    updateBooking(refCode, { status: "cancelled" });
     setAllBookings(getBookings());
     setResults(findBookings(query));
     setFeedback(`Booking ${refCode} has been cancelled.`);
@@ -92,7 +95,7 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
           <div className="card" style={{ marginBottom: 24 }}>
             <form
               onSubmit={handleSubmitSearch}
-              style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}
+              style={{ display: "flex", flexWrap: "wrap", gap: 12 }}
             >
               <input
                 type="text"
@@ -112,14 +115,16 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
             {/* Quick demo / saved chips */}
             <div
               style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
                 gap: 8,
                 marginTop: 14,
               }}
             >
-              <span style={{ fontSize: '0.82rem', color: 'var(--vh-text-muted)' }}>
+              <span
+                style={{ fontSize: "0.82rem", color: "var(--vh-text-muted)" }}
+              >
                 Quick lookup:
               </span>
               {allBookings.slice(0, 4).map((b) => (
@@ -127,13 +132,13 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
                   key={b.refCode}
                   type="button"
                   className="btn btn-outline-purple btn-sm"
-                  style={{ padding: '5px 12px', fontSize: '0.8rem' }}
+                  style={{ padding: "5px 12px", fontSize: "0.8rem" }}
                   onClick={() => {
                     setQuery(b.refCode);
                     runSearch(b.refCode);
                   }}
                 >
-                  {b.refCode} ({b.recipientName.split(' ')[0]})
+                  {b.refCode} ({b.recipientName.split(" ")[0]})
                 </button>
               ))}
             </div>
@@ -142,13 +147,13 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
           {feedback && (
             <div
               style={{
-                display: 'flex',
-                alignItems: 'center',
+                display: "flex",
+                alignItems: "center",
                 gap: 10,
-                padding: '13px 16px',
+                padding: "13px 16px",
                 borderRadius: 14,
-                background: '#E5F6EC',
-                color: '#176B3A',
+                background: "#E5F6EC",
+                color: "#176B3A",
                 fontWeight: 600,
                 marginBottom: 20,
               }}
@@ -159,13 +164,14 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
           )}
 
           {results.length === 0 ? (
-            <div className="card" style={{ textAlign: 'center', padding: 42 }}>
-              <h3 style={{ fontSize: '1.35rem', marginBottom: 8 }}>
+            <div className="card" style={{ textAlign: "center", padding: 42 }}>
+              <h3 style={{ fontSize: "1.35rem", marginBottom: 8 }}>
                 No matching booking found
               </h3>
-              <p style={{ color: 'var(--vh-text-muted)', marginBottom: 20 }}>
-                Double-check your reference code (like <strong>VH-202601</strong>)
-                or create a brand-new surprise call booking.
+              <p style={{ color: "var(--vh-text-muted)", marginBottom: 20 }}>
+                Double-check your reference code (like{" "}
+                <strong>VH-202601</strong>) or create a brand-new surprise call
+                booking.
               </p>
               <button
                 type="button"
@@ -177,39 +183,41 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
               </button>
             </div>
           ) : (
-            <div style={{ display: 'grid', gap: 20 }}>
+            <div style={{ display: "grid", gap: 20 }}>
               {results.map((booking) => {
-                const st = STATUS_LABELS[booking.status] || STATUS_LABELS.scheduled;
+                const st =
+                  STATUS_LABELS[booking.status] || STATUS_LABELS.scheduled;
                 const isEditing = editingCode === booking.refCode;
                 const isActionable =
-                  booking.status !== 'completed' && booking.status !== 'cancelled';
+                  booking.status !== "completed" &&
+                  booking.status !== "cancelled";
 
                 return (
                   <div className="card" key={booking.refCode}>
                     <div
                       style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
+                        display: "flex",
+                        flexWrap: "wrap",
+                        justifyContent: "space-between",
+                        alignItems: "center",
                         gap: 12,
                         paddingBottom: 16,
-                        borderBottom: '1px solid var(--vh-border)',
+                        borderBottom: "1px solid var(--vh-border)",
                         marginBottom: 18,
                       }}
                     >
                       <div>
                         <div
                           style={{
-                            fontSize: '0.8rem',
+                            fontSize: "0.8rem",
                             fontWeight: 700,
-                            color: 'var(--vh-coral-deep)',
-                            letterSpacing: '0.05em',
+                            color: "var(--vh-coral-deep)",
+                            letterSpacing: "0.05em",
                           }}
                         >
                           REF: {booking.refCode}
                         </div>
-                        <h2 style={{ fontSize: '1.45rem' }}>
+                        <h2 style={{ fontSize: "1.45rem" }}>
                           {booking.occasionLabel} for {booking.recipientName}
                         </h2>
                       </div>
@@ -219,32 +227,35 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
 
                     <div
                       className="grid-2"
-                      style={{ gap: 14, fontSize: '0.94rem', marginBottom: 18 }}
+                      style={{ gap: 14, fontSize: "0.94rem", marginBottom: 18 }}
                     >
                       <div>
-                        <strong>Call Type:</strong>{' '}
+                        <strong>Call Type:</strong>{" "}
                         {booking.callTypeName || booking.packageName} (
                         {formatNaira(booking.price)})
                       </div>
                       <div>
-                        <strong>Recipient Phone:</strong> {booking.recipientPhone}
+                        <strong>Recipient Phone:</strong>{" "}
+                        {booking.recipientPhone}
                       </div>
                       <div>
-                        <strong>Scheduled:</strong> {booking.date} at {booking.timeSlot}
-                        {booking.country ? ` • ${booking.country}` : ''}
+                        <strong>Scheduled:</strong> {booking.date} at{" "}
+                        {booking.timeSlot}
+                        {booking.country ? ` • ${booking.country}` : ""}
                       </div>
                       <div>
-                        <strong>Booked By:</strong> {booking.senderName} ({booking.senderEmail})
+                        <strong>Booked By:</strong> {booking.senderName} (
+                        {booking.senderEmail})
                       </div>
                     </div>
 
                     {isEditing ? (
                       <div
                         style={{
-                          background: 'var(--vh-cream)',
+                          background: "var(--vh-cream)",
                           padding: 18,
                           borderRadius: 14,
-                          border: '1px solid var(--vh-border)',
+                          border: "1px solid var(--vh-border)",
                           marginBottom: 16,
                         }}
                       >
@@ -273,7 +284,9 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
                         </div>
 
                         <div className="field-group">
-                          <label className="field-label">Personal Script Note</label>
+                          <label className="field-label">
+                            Personal Script Note
+                          </label>
                           <textarea
                             className="textarea"
                             rows={3}
@@ -282,7 +295,7 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
                           />
                         </div>
 
-                        <div style={{ display: 'flex', gap: 10 }}>
+                        <div style={{ display: "flex", gap: 10 }}>
                           <button
                             type="button"
                             className="btn btn-primary btn-sm"
@@ -302,11 +315,11 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
                     ) : (
                       <div
                         style={{
-                          background: 'var(--vh-cream)',
-                          padding: '14px 16px',
+                          background: "var(--vh-cream)",
+                          padding: "14px 16px",
                           borderRadius: 12,
-                          border: '1px solid var(--vh-border)',
-                          fontSize: '0.93rem',
+                          border: "1px solid var(--vh-border)",
+                          fontSize: "0.93rem",
                           marginBottom: 18,
                         }}
                       >
@@ -315,7 +328,9 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
                     )}
 
                     {isActionable && !isEditing && (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                      <div
+                        style={{ display: "flex", flexWrap: "wrap", gap: 10 }}
+                      >
                         <button
                           type="button"
                           className="btn btn-outline-purple btn-sm"
@@ -330,8 +345,8 @@ export default function ManageBookingPage({ initialRefCode = '', onStartBooking 
                           type="button"
                           className="btn btn-sm"
                           style={{
-                            background: 'var(--vh-coral-soft)',
-                            color: 'var(--vh-coral-deep)',
+                            background: "var(--vh-coral-soft)",
+                            color: "var(--vh-coral-deep)",
                           }}
                           onClick={() => handleCancelBooking(booking.refCode)}
                         >

@@ -154,7 +154,7 @@ export default function HomePage({ onNavigate, onStartBooking }) {
             <div className="hero-photo-frame">
               <img
                 src={UNSPLASH_IMAGES.heroSmileCall}
-                alt="Woman smiling warmly while enjoying a surprise phone call outdoors"
+                alt="Nigerian woman smiling outdoors while holding her phone"
               />
             </div>
 

@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { Menu, PhoneCall, X } from 'lucide-react';
+import { useState } from "react";
+import { Menu, PhoneCall, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
-  { id: 'book', label: 'Book a Call' },
-  { id: 'manage', label: 'Manage Booking' },
-  { id: 'contact', label: 'Contact' },
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "book", label: "Book a Call" },
+  { id: "manage", label: "Manage Booking" },
+  { id: "contact", label: "Contact" },
 ];
 
 export function VoiceHugLogo({ light = false }) {
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
       <svg
         width="38"
         height="38"
@@ -21,7 +21,14 @@ export function VoiceHugLogo({ light = false }) {
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="vhNavGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+          <linearGradient
+            id="vhNavGrad"
+            x1="6"
+            y1="6"
+            x2="58"
+            y2="58"
+            gradientUnits="userSpaceOnUse"
+          >
             <stop offset="0%" stopColor="#563A73" />
             <stop offset="100%" stopColor="#FF6B81" />
           </linearGradient>
@@ -41,7 +48,7 @@ export function VoiceHugLogo({ light = false }) {
       </svg>
       <span
         className="brand-wordmark"
-        style={light ? { color: '#FFF8F2' } : undefined}
+        style={light ? { color: "#FFF8F2" } : undefined}
       >
         Voice<span>Hug</span>
       </span>
@@ -63,7 +70,7 @@ export default function Navbar({ currentPage, onNavigate }) {
         <button
           type="button"
           className="brand-link"
-          onClick={() => handleNav('home')}
+          onClick={() => handleNav("home")}
           aria-label="VoiceHug Home"
         >
           <VoiceHugLogo />
@@ -74,7 +81,7 @@ export default function Navbar({ currentPage, onNavigate }) {
             <button
               key={item.id}
               type="button"
-              className={`nav-link ${currentPage === item.id ? 'active' : ''}`}
+              className={`nav-link ${currentPage === item.id ? "active" : ""}`}
               onClick={() => handleNav(item.id)}
             >
               {item.label}
@@ -86,7 +93,7 @@ export default function Navbar({ currentPage, onNavigate }) {
           <button
             type="button"
             className="btn btn-primary btn-sm"
-            onClick={() => handleNav('book')}
+            onClick={() => handleNav("book")}
           >
             <PhoneCall size={16} />
             Send a Hug
@@ -95,7 +102,7 @@ export default function Navbar({ currentPage, onNavigate }) {
           <button
             type="button"
             className="mobile-menu-btn"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
@@ -104,13 +111,13 @@ export default function Navbar({ currentPage, onNavigate }) {
         </div>
       </div>
 
-      <div className={`mobile-drawer ${menuOpen ? 'open' : ''}`}>
+      <div className={`mobile-drawer ${menuOpen ? "open" : ""}`}>
         {NAV_ITEMS.map((item) => (
           <button
             key={item.id}
             type="button"
-            className={`nav-link ${currentPage === item.id ? 'active' : ''}`}
-            style={{ textAlign: 'left', padding: '11px 14px' }}
+            className={`nav-link ${currentPage === item.id ? "active" : ""}`}
+            style={{ textAlign: "left", padding: "11px 14px" }}
             onClick={() => handleNav(item.id)}
           >
             {item.label}
@@ -119,8 +126,8 @@ export default function Navbar({ currentPage, onNavigate }) {
         <button
           type="button"
           className="btn btn-primary"
-          style={{ marginTop: 8, width: '100%' }}
-          onClick={() => handleNav('book')}
+          style={{ marginTop: 8, width: "100%" }}
+          onClick={() => handleNav("book")}
         >
           <PhoneCall size={17} />
           Book a Surprise Call

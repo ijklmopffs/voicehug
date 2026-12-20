@@ -1,10 +1,9 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { CheckCircle2, PhoneCall, Plus, Trash2 } from "lucide-react";
 import {
   CALL_TYPES,
   COUNTRIES,
   OCCASIONS,
-  RECORDING_PRICE,
   RELATIONSHIPS,
   TIME_SLOTS,
   formatNaira,
@@ -23,35 +22,31 @@ function getTomorrowIso() {
   return d.toISOString().split("T")[0];
 }
 
-function createBlankRecipient(initialOccasionId, initialCallTypeId) {
+function createBlankRecipient(initialOccasionId) {
   return {
     recipientName: "",
     recipientPhone: "",
     country: "Nigeria",
     occasionId: initialOccasionId || "birthday",
-    callTypeId: initialCallTypeId || "special",
+    otherOccasion: "",
     date: getTomorrowIso(),
     timeSlot: "10:30 AM",
     relationship: "Friend",
     message: "",
     specialInstruction: "",
-    callRecording: "no",
+    callRecording: "yes",
   };
 }
 
 function getRecipientPrice(rec) {
-  const callType =
-    CALL_TYPES.find((c) => c.id === rec.callTypeId) || CALL_TYPES[0];
-  const base =
-    rec.country === "Nigeria"
-      ? callType.localPrice
-      : callType.internationalPrice;
-  return base + (rec.callRecording === "yes" ? RECORDING_PRICE : 0);
+  const regularCall = CALL_TYPES[0];
+  return rec.country === "Nigeria"
+    ? regularCall.localPrice
+    : regularCall.internationalPrice;
 }
 
 export default function BookCallPage({
   initialOccasionId = "birthday",
-  initialCallTypeId = "special",
   onOpenManage,
 }) {
   const [caller, setCaller] = useState({
@@ -61,16 +56,11 @@ export default function BookCallPage({
   });
 
   const [recipients, setRecipients] = useState(() => [
-    createBlankRecipient(initialOccasionId, initialCallTypeId),
+    createBlankRecipient(initialOccasionId),
   ]);
 
   const [error, setError] = useState("");
   const [confirmedList, setConfirmedList] = useState(null);
-
-  const totalNaira = useMemo(
-    () => recipients.reduce((sum, rec) => sum + getRecipientPrice(rec), 0),
-    [recipients],
-  );
 
   const updateRecipient = (idx, key, value) => {
     setError("");
@@ -80,10 +70,7 @@ export default function BookCallPage({
   };
 
   const addRecipient = () => {
-    setRecipients((prev) => [
-      ...prev,
-      createBlankRecipient(initialOccasionId, initialCallTypeId),
-    ]);
+    setRecipients((prev) => [...prev, createBlankRecipient(initialOccasionId)]);
   };
 
   const removeRecipient = (idx) => {
@@ -113,6 +100,10 @@ export default function BookCallPage({
         );
         return;
       }
+      if (r.occasionId === "other" && !r.otherOccasion.trim()) {
+        setError(`Please type the occasion in the "Other" box${label}.`);
+        return;
+      }
       if (countWords(r.message) > MAX_MESSAGE_WORDS) {
         setError(
           `Your message${label} exceeds ${MAX_MESSAGE_WORDS} words. Please shorten it slightly.`,
@@ -121,20 +112,25 @@ export default function BookCallPage({
       }
     }
 
+    const regularCall = CALL_TYPES[0];
+
     const saved = recipients.map((rec) => {
-      const occasion =
-        OCCASIONS.find((o) => o.id === rec.occasionId) || OCCASIONS[0];
-      const callType =
-        CALL_TYPES.find((c) => c.id === rec.callTypeId) || CALL_TYPES[0];
+      const matchedOccasion = OCCASIONS.find((o) => o.id === rec.occasionId);
+      const customOccasion = rec.otherOccasion.trim();
+      const occasionLabel = customOccasion
+        ? customOccasion
+        : matchedOccasion
+          ? matchedOccasion.label
+          : "Other";
       const refCode = generateRefCode();
 
       return saveBooking({
         refCode,
         status: "scheduled",
-        occasionId: occasion.id,
-        occasionLabel: occasion.label,
-        callTypeId: callType.id,
-        callTypeName: callType.name,
+        occasionId: customOccasion ? "other" : rec.occasionId,
+        occasionLabel,
+        callTypeId: regularCall.id,
+        callTypeName: regularCall.name,
         price: getRecipientPrice(rec),
         country: rec.country,
         callRecording: rec.callRecording === "yes",
@@ -158,6 +154,8 @@ export default function BookCallPage({
 
   if (confirmedList) {
     const first = confirmedList[0];
+    const totalConfirmed = confirmedList.reduce((sum, b) => sum + b.price, 0);
+
     return (
       <>
         <section className="page-banner">
@@ -195,7 +193,7 @@ export default function BookCallPage({
               <p style={{ color: "var(--vh-text-muted)", marginBottom: 22 }}>
                 We’ve reserved {confirmedList.length} surprise{" "}
                 {confirmedList.length === 1 ? "call" : "calls"} totaling{" "}
-                <strong>{formatNaira(totalNaira)}</strong>.
+                <strong>{formatNaira(totalConfirmed)}</strong>.
               </p>
 
               <div
@@ -272,12 +270,7 @@ export default function BookCallPage({
                   className="btn btn-outline-purple"
                   onClick={() => {
                     setConfirmedList(null);
-                    setRecipients([
-                      createBlankRecipient(
-                        initialOccasionId,
-                        initialCallTypeId,
-                      ),
-                    ]);
+                    setRecipients([createBlankRecipient(initialOccasionId)]);
                   }}
                 >
                   Book Another Call
@@ -299,8 +292,10 @@ export default function BookCallPage({
           </span>
           <h1>Send a Surprise VoiceHug</h1>
           <p>
-            Fill out the simple form below—your details, recipient info, and
-            your message—and we’ll take care of the rest.
+            Nigeria calls are {formatNaira(CALL_TYPES[0].localPrice)} and
+            international calls are{" "}
+            {formatNaira(CALL_TYPES[0].internationalPrice)} — call recording is
+            included.
           </p>
         </div>
       </section>
@@ -402,7 +397,7 @@ export default function BookCallPage({
                           fontSize: "1rem",
                         }}
                       >
-                        {formatNaira(recPrice)}
+                        {/* {formatNaira(recPrice)} */}
                       </span>
                       {recipients.length > 1 && (
                         <button
@@ -446,6 +441,42 @@ export default function BookCallPage({
 
                   <div className="grid-2" style={{ gap: 16 }}>
                     <div className="field-group">
+                      <label className="field-label">Recipient Country *</label>
+                      <select
+                        className="select"
+                        value={rec.country}
+                        onChange={(e) =>
+                          updateRecipient(idx, "country", e.target.value)
+                        }
+                      >
+                        {COUNTRIES.map((c) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="field-group">
+                      <label className="field-label">Relationship *</label>
+                      <select
+                        className="select"
+                        value={rec.relationship}
+                        onChange={(e) =>
+                          updateRecipient(idx, "relationship", e.target.value)
+                        }
+                      >
+                        {RELATIONSHIPS.map((rel) => (
+                          <option key={rel} value={rel}>
+                            {rel}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid-2" style={{ gap: 16 }}>
+                    <div className="field-group">
                       <label className="field-label">Occasion *</label>
                       <select
                         className="select"
@@ -459,25 +490,20 @@ export default function BookCallPage({
                             {occ.label}
                           </option>
                         ))}
+                        <option value="other">Other</option>
                       </select>
                     </div>
 
                     <div className="field-group">
-                      <label className="field-label">
-                        Want Call Recording?
-                      </label>
-                      <select
-                        className="select"
-                        value={rec.callRecording}
+                      <label className="field-label">Other</label>
+                      <input
+                        className="input"
+                        placeholder="Type occasion if not listed above"
+                        value={rec.otherOccasion}
                         onChange={(e) =>
-                          updateRecipient(idx, "callRecording", e.target.value)
+                          updateRecipient(idx, "otherOccasion", e.target.value)
                         }
-                      >
-                        <option value="no">No recording</option>
-                        <option value="yes">
-                          Yes, send recording (+{formatNaira(RECORDING_PRICE)})
-                        </option>
-                      </select>
+                      />
                     </div>
                   </div>
 
@@ -510,6 +536,22 @@ export default function BookCallPage({
                         ))}
                       </select>
                     </div>
+                  </div>
+
+                  <div className="field-group">
+                    <label className="field-label">Want Call Recording?</label>
+                    <select
+                      className="select"
+                      value={rec.callRecording}
+                      onChange={(e) =>
+                        updateRecipient(idx, "callRecording", e.target.value)
+                      }
+                    >
+                      <option value="yes">
+                        Yes, send me the call recording (Included)
+                      </option>
+                      <option value="no">No recording needed</option>
+                    </select>
                   </div>
 
                   <div className="field-group">
@@ -551,7 +593,7 @@ export default function BookCallPage({
                     </label>
                     <input
                       className="input"
-                      placeholder="e.g. Name pronunciation, song request, or best time to reach them"
+                      placeholder="e.g. Name pronunciation or best time to reach them"
                       value={rec.specialInstruction}
                       onChange={(e) =>
                         updateRecipient(
@@ -593,46 +635,34 @@ export default function BookCallPage({
               </div>
             )}
 
-            {/* Simple Checkout Summary Bar */}
+            {/* Simple Booking Button (ready for Paystack integration) */}
             <div
-              className="card"
               style={{
-                background:
-                  "linear-gradient(135deg, var(--vh-purple-deep) 0%, var(--vh-purple) 100%)",
-                color: "var(--vh-cream)",
                 display: "flex",
-                flexWrap: "wrap",
+                flexDirection: "column",
                 alignItems: "center",
-                justifyContent: "space-between",
-                gap: 18,
+                gap: 10,
+                paddingTop: 8,
               }}
             >
-              <div>
-                <div
-                  style={{
-                    fontSize: "0.82rem",
-                    color: "rgba(255, 248, 242, 0.78)",
-                  }}
-                >
-                  Total for {recipients.length}{" "}
-                  {recipients.length === 1 ? "call booking" : "call bookings"}
-                </div>
-                <div
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: "2.1rem",
-                    fontWeight: 700,
-                    color: "#FF6B81",
-                  }}
-                >
-                  {formatNaira(totalNaira)}
-                </div>
-              </div>
-
-              <button type="submit" className="btn btn-primary">
+              <button
+                type="submit"
+                className="btn btn-primary"
+                style={{
+                  minWidth: 260,
+                  padding: "15px 34px",
+                  fontSize: "1.02rem",
+                }}
+              >
                 <PhoneCall size={18} />
-                Confirm Booking ({formatNaira(totalNaira)})
+                Book Call
               </button>
+              <span
+                style={{ fontSize: "0.84rem", color: "var(--vh-text-muted)" }}
+              >
+                You’ll proceed to Paystack checkout next to complete your
+                booking.
+              </span>
             </div>
           </form>
         </div>

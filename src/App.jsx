@@ -26,7 +26,7 @@ export default function App() {
   const [page, setPage] = useState(getInitialPage);
   const [bookingPreset, setBookingPreset] = useState({
     occasionId: 'birthday',
-    callTypeId: 'special',
+    callTypeId: 'regular',
   });
   const [manageRefCode, setManageRefCode] = useState('');
 
@@ -53,7 +53,7 @@ export default function App() {
   const handleStartBooking = (preset = {}) => {
     setBookingPreset({
       occasionId: preset.occasionId || 'birthday',
-      callTypeId: preset.callTypeId || 'special',
+      callTypeId: preset.callTypeId || 'regular',
     });
     navigate('book');
   };
@@ -82,9 +82,8 @@ export default function App() {
         )}
         {page === 'book' && (
           <BookCallPage
-            key={`${bookingPreset.occasionId}-${bookingPreset.callTypeId}`}
+            key={bookingPreset.occasionId}
             initialOccasionId={bookingPreset.occasionId}
-            initialCallTypeId={bookingPreset.callTypeId}
             onOpenManage={handleOpenManage}
           />
         )}
