@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="vhGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#563A73"/>
-      <stop offset="100%" stop-color="#FF6B81"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="18" fill="url(#vhGrad)"/>
-  <path d="M32 48.5C32 48.5 14 37.6 14 24.8C14 19.3 18.3 15 23.8 15C27.2 15 30.2 16.7 32 19.3C33.8 16.7 36.8 15 40.2 15C45.7 15 50 19.3 50 24.8C50 37.6 32 48.5 32 48.5Z" fill="#FFF8F2" fill-opacity="0.95"/>
-  <path d="M23 28.5V31.5M27.5 25V35M32 22.5V37.5M36.5 25V35M41 28.5V31.5" stroke="#563A73" stroke-width="2.6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="26" fill="#FFF8F2"/>
+  <!-- Deep Purple V -->
+  <path d="M20 26H48V32H40L55 76L68 48H75L55 96L27 32H20V26Z" fill="#563A73"/>
+  <!-- Coral Pink H -->
+  <path d="M60 27H67L61 42L84 38L89 27H102V33H93L66 96H59L81 44L58 48L51 63L45 58L60 27Z" fill="#FF6B81"/>
 </svg>
