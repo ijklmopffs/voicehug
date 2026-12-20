@@ -1,18 +1,7 @@
-import { useState } from "react";
-import { Heart, Mail, CheckCircle2 } from "lucide-react";
+import { Heart, Mail, MapPin, Phone } from "lucide-react";
 import { VoiceHugLogo } from "./Navbar";
 
 export default function Footer({ onNavigate }) {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
-  };
-
   return (
     <footer className="footer">
       <div className="container">
@@ -91,66 +80,49 @@ export default function Footer({ onNavigate }) {
           </div>
 
           <div>
-            <h4>Never Miss a Birthday</h4>
-            <p
+            <h4>Contact Us</h4>
+            <ul
               style={{
-                fontSize: "0.88rem",
-                marginBottom: 14,
-                color: "rgba(255,248,242,0.75)",
+                listStyle: "none",
+                padding: 0,
+                margin: 0,
+                display: "flex",
+                flexDirection: "column",
+                gap: 14,
+                fontSize: "0.93rem",
               }}
             >
-              Get seasonal celebration ideas and gentle reminder prompts before
-              big dates.
-            </p>
-            {subscribed ? (
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                  padding: "11px 14px",
-                  borderRadius: 12,
-                  background: "rgba(255, 248, 242, 0.12)",
-                  color: "#FFF8F2",
-                  fontSize: "0.88rem",
-                }}
-              >
-                <CheckCircle2 size={18} color="#FF6B81" />
-                You’re on the VoiceHug reminder list!
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubscribe}
-                style={{ display: "flex", gap: 8 }}
-              >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  aria-label="Email address for VoiceHug reminders"
-                  style={{
-                    flex: 1,
-                    minWidth: 0,
-                    padding: "10px 13px",
-                    borderRadius: 12,
-                    border: "1px solid rgba(255,248,242,0.25)",
-                    background: "rgba(255,248,242,0.1)",
-                    color: "#FFF8F2",
-                    fontSize: "0.88rem",
-                    outline: "none",
-                  }}
-                />
-                <button
-                  type="submit"
-                  className="btn btn-primary btn-sm"
-                  aria-label="Subscribe"
+              <li style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <Mail size={18} color="#FF6B81" style={{ flexShrink: 0 }} />
+                <a
+                  href="mailto:voicehug975@gmail.com"
+                  className="footer-link-btn"
                 >
-                  <Mail size={16} />
-                </button>
-              </form>
-            )}
+                  voicehug975@gmail.com
+                </a>
+              </li>
+
+              <li style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                <Phone
+                  size={18}
+                  color="#FF6B81"
+                  style={{ flexShrink: 0, marginTop: 3 }}
+                />
+                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                  <a href="tel:07075783667" className="footer-link-btn">
+                    0707 578 3667
+                  </a>
+                  <a href="tel:07066966053" className="footer-link-btn">
+                    07066966053
+                  </a>
+                </div>
+              </li>
+
+              <li style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <MapPin size={18} color="#FF6B81" style={{ flexShrink: 0 }} />
+                <span>Enugu, Nigeria</span>
+              </li>
+            </ul>
           </div>
         </div>
 

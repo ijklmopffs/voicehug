@@ -374,7 +374,7 @@ export default function HomePage({ onNavigate, onStartBooking }) {
                     borderTop: "1px solid var(--vh-border)",
                   }}
                 >
-                  <img
+                  {/* <img
                     src={item.avatar}
                     alt={item.name}
                     loading="lazy"
@@ -385,7 +385,7 @@ export default function HomePage({ onNavigate, onStartBooking }) {
                       objectFit: "cover",
                       border: "2px solid var(--vh-coral-soft)",
                     }}
-                  />
+                  /> */}
                   <div>
                     <div
                       style={{
