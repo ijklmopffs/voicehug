@@ -51,7 +51,7 @@ const HOW_IT_WORKS = [
 const WHY_VOICEHUG = [
   {
     title: "Warm Human Callers",
-    desc: "Never a robot or generic script—every VoiceHug is voiced live by an empathetic storyteller.",
+    desc: "Never a robot or generic script; every VoiceHug is voiced live by an empathetic storyteller.",
     Icon: Mic,
   },
   {
@@ -156,33 +156,6 @@ export default function HomePage({ onNavigate, onStartBooking }) {
                 src={UNSPLASH_IMAGES.heroSmileCall}
                 alt="Nigerian woman smiling outdoors while holding her phone"
               />
-            </div>
-
-            <div className="hero-float-tag">
-              <Star size={15} fill="#FF6B81" color="#FF6B81" />
-              98% Happy Tears Rate
-            </div>
-
-            <div className="hero-float-card">
-              <div className="hero-float-icon">
-                <Heart size={20} fill="#FFF8F2" color="#FFF8F2" />
-              </div>
-              <div>
-                <div
-                  style={{
-                    fontWeight: 700,
-                    fontSize: "0.92rem",
-                    color: "var(--vh-purple)",
-                  }}
-                >
-                  “Best birthday gift ever!”
-                </div>
-                <div
-                  style={{ fontSize: "0.8rem", color: "var(--vh-text-muted)" }}
-                >
-                  Birthday call delivered in 4 mins • Keepsake saved
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -301,7 +274,7 @@ export default function HomePage({ onNavigate, onStartBooking }) {
               <span className="gradient-text">Authentic Connection</span>
             </h2>
             <p className="section-subtitle">
-              We treat every phone call like a handcrafted gift—personal,
+              We treat every phone call like a handcrafted gift; it's personal,
               punctual, and deeply human.
             </p>
           </div>

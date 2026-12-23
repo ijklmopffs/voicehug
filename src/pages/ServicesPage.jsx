@@ -14,7 +14,7 @@ export default function ServicesPage({ onStartBooking }) {
           <h1>Simple, Heartfelt Voice Calls</h1>
           <p>
             Personalized surprise calls for birthdays, appreciation, and every
-            moment worth celebrating—with call recording included.
+            moment worth celebrating, with call recording included.
           </p>
         </div>
       </section>
@@ -28,7 +28,7 @@ export default function ServicesPage({ onStartBooking }) {
               Our <span className="gradient-text">Regular Call</span> Package
             </h2>
             <p className="section-subtitle">
-              One straightforward, heartfelt call package—call recording is
+              One straightforward, heartfelt call package. Call recording is
               included in the price at no extra charge.
             </p>
           </div>

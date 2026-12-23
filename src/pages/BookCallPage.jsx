@@ -294,7 +294,7 @@ export default function BookCallPage({
           <p>
             Nigeria calls are {formatNaira(CALL_TYPES[0].localPrice)} and
             international calls are{" "}
-            {formatNaira(CALL_TYPES[0].internationalPrice)} — call recording is
+            {formatNaira(CALL_TYPES[0].internationalPrice)}. Call recording is
             included.
           </p>
         </div>

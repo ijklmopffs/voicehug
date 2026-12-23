@@ -12,7 +12,7 @@ export default function Footer({ onNavigate }) {
             </div>
             <p style={{ fontSize: "0.94rem", lineHeight: 1.65, maxWidth: 320 }}>
               Human-delivered surprise phone calls crafted with warmth,
-              storytelling, and care—helping you hug someone with your words
+              storytelling, and care, helping you hug someone with your words
               across any distance.
             </p>
             <div
@@ -102,18 +102,22 @@ export default function Footer({ onNavigate }) {
                 </a>
               </li>
 
-              <li style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+              <li
+                style={{ display: "flex", alignItems: "flex-start", gap: 10 }}
+              >
                 <Phone
                   size={18}
                   color="#FF6B81"
                   style={{ flexShrink: 0, marginTop: 3 }}
                 />
-                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                <div
+                  style={{ display: "flex", flexDirection: "column", gap: 4 }}
+                >
                   <a href="tel:07075783667" className="footer-link-btn">
                     0707 578 3667
                   </a>
-                  <a href="tel:07066966053" className="footer-link-btn">
-                    07066966053
+                  <a href="tel:09013964974" className="footer-link-btn">
+                    0901 396 4974
                   </a>
                 </div>
               </li>

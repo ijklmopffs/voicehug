@@ -14,7 +14,7 @@ const VALUES = [
   },
   {
     title: "Thoughtfully Scripted",
-    desc: "We weave your inside jokes, nicknames, and favorite memories into a natural conversation—never stiff or generic.",
+    desc: "We weave your inside jokes, nicknames, and favorite memories into a natural conversation. It's never stiff or generic.",
     Icon: Sparkles,
   },
   {
@@ -74,8 +74,8 @@ export default function AboutPage({ onStartBooking }) {
               }}
             >
               VoiceHug began with a simple realization: the moments we remember
-              most are the ones where someone paused to tell us why we
-              matter—out loud.
+              most are the ones where someone paused to tell us out loud why we
+              matter.
             </p>
             <p
               style={{
